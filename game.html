@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dora's Loan Officer Hot Potato 🥔💰</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>🏦 Dora's Loan Officer Hot Potato 🥔</h1>
+        <p class="subtitle">Can you and Dora survive the chaos of loan applications?!</p>
+
+        <div class="scoreboard">
+            <div class="player-score">
+                <h3>You</h3>
+                <div id="playerScore" class="score">0</div>
+                <div class="stress-meter">
+                    <div id="playerStress" class="stress-bar"></div>
+                </div>
+            </div>
+            <div class="vs">VS</div>
+            <div class="player-score">
+                <h3>Dora 🎒</h3>
+                <div id="doraScore" class="score">0</div>
+                <div class="stress-meter">
+                    <div id="doraStress" class="stress-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="gameArea" class="game-area">
+            <div id="problem" class="problem-card">
+                <div class="problem-emoji">📋</div>
+                <div id="problemText" class="problem-text">
+                    Click "Start Game" to begin the chaos!
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="startBtn" class="btn btn-start">Start Game</button>
+            <button id="bounceBtn" class="btn btn-bounce" disabled>
+                🏐 Bounce to Dora!
+            </button>
+            <button id="solveBtn" class="btn btn-solve" disabled>
+                ✅ I'll Handle This!
+            </button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="game-log">
+            <h3>📜 Chaos Log</h3>
+            <div id="log" class="log-content"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

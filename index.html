@@ -3,59 +3,141 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dora's Loan Officer Hot Potato 🥔💰</title>
+    <title>Dora's Loan Officer Hot Potato - The Most Absurd Loan Game Ever!</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
-    <div class="game-container">
-        <h1>🏦 Dora's Loan Officer Hot Potato 🥔</h1>
-        <p class="subtitle">Can you and Dora survive the chaos of loan applications?!</p>
+<body class="landing-page">
+    <div class="landing-container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">🏦 Dora's Loan Officer Hot Potato 🥔</h1>
+                <p class="hero-subtitle">The most hilariously absurd loan application game you'll ever play!</p>
+                <p class="hero-description">
+                    Face off against Dora the Explorer in a chaotic battle of wit, strategy, and stress management.
+                    Can you survive 15 rounds of the most ridiculous loan applications ever conceived?
+                </p>
+                <a href="game.html" class="cta-button">
+                    🎮 Play Now!
+                </a>
+            </div>
+        </section>
 
-        <div class="scoreboard">
-            <div class="player-score">
-                <h3>You</h3>
-                <div id="playerScore" class="score">0</div>
-                <div class="stress-meter">
-                    <div id="playerStress" class="stress-bar"></div>
+        <!-- Features Section -->
+        <section class="features">
+            <h2 class="section-title">🎪 Why You'll Love This Game</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤪</div>
+                    <h3>25+ Absurd Scenarios</h3>
+                    <p>From vampire mortgages to dinosaur theme park financing, prepare for the unexpected!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Strategic Gameplay</h3>
+                    <p>Balance risk vs reward. Sometimes passing the problem is smarter than solving it!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">😰</div>
+                    <h3>Stress Management</h3>
+                    <p>Keep your cool or crack under pressure. Watch both stress meters climb!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Beat Dora</h3>
+                    <p>Compete against Dora's smart AI. She makes strategic decisions - can you outscore her?</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✨</div>
+                    <h3>No Downloads</h3>
+                    <p>Pure HTML/CSS/JavaScript. Play instantly in your browser. No installation needed!</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Beautiful Design</h3>
+                    <p>Smooth animations, colorful gradients, and a responsive design that works everywhere!</p>
                 </div>
             </div>
-            <div class="vs">VS</div>
-            <div class="player-score">
-                <h3>Dora 🎒</h3>
-                <div id="doraScore" class="score">0</div>
-                <div class="stress-meter">
-                    <div id="doraStress" class="stress-bar"></div>
+        </section>
+
+        <!-- Sample Problems Section -->
+        <section class="sample-problems">
+            <h2 class="section-title">🎭 Sample Loan Applications</h2>
+            <div class="problems-list">
+                <div class="problem-preview">
+                    <span class="problem-emoji">🐕</span>
+                    <p>Dog walker listing their own dog as a professional reference</p>
+                </div>
+                <div class="problem-preview">
+                    <span class="problem-emoji">🦖</span>
+                    <p>Entrepreneur seeking $50M for a dinosaur theme park on an active volcano</p>
+                </div>
+                <div class="problem-preview">
+                    <span class="problem-emoji">🧙</span>
+                    <p>Wizard offering magic wands as collateral</p>
+                </div>
+                <div class="problem-preview">
+                    <span class="problem-emoji">👽</span>
+                    <p>Alien with SSN written in hieroglyphics</p>
+                </div>
+                <div class="problem-preview">
+                    <span class="problem-emoji">🧛</span>
+                    <p>Vampire who can only meet after sunset and has no reflection in ID photos</p>
+                </div>
+                <div class="problem-preview">
+                    <span class="problem-emoji">🦇</span>
+                    <p>Batman demanding complete anonymity while applying for a Batmobile loan</p>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div id="gameArea" class="game-area">
-            <div id="problem" class="problem-card">
-                <div class="problem-emoji">📋</div>
-                <div id="problemText" class="problem-text">
-                    Click "Start Game" to begin the chaos!
+        <!-- How It Works Section -->
+        <section class="how-it-works">
+            <h2 class="section-title">🎮 How to Play</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Start the Game</h3>
+                    <p>Click the big button and dive into the chaos!</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Choose Your Move</h3>
+                    <p>Bounce the problem to Dora or handle it yourself</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Manage Stress</h3>
+                    <p>Keep your stress below 100% or it's game over!</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Survive & Win</h3>
+                    <p>Make it through 15 rounds with the highest score!</p>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <div class="controls">
-            <button id="startBtn" class="btn btn-start">Start Game</button>
-            <button id="bounceBtn" class="btn btn-bounce" disabled>
-                🏐 Bounce to Dora!
-            </button>
-            <button id="solveBtn" class="btn btn-solve" disabled>
-                ✅ I'll Handle This!
-            </button>
-        </div>
+        <!-- Easter Egg Hint -->
+        <section class="easter-egg-hint">
+            <p>🎮 Psst... Try the Konami Code for a special surprise!</p>
+            <p class="hint-text">↑ ↑ ↓ ↓ ← → ← → B A</p>
+        </section>
 
-        <div id="message" class="message"></div>
+        <!-- Final CTA -->
+        <section class="final-cta">
+            <h2>Ready for the Challenge?</h2>
+            <p>Think you can handle the absurdity? Prove it!</p>
+            <a href="game.html" class="cta-button cta-button-large">
+                🚀 Start Playing Now!
+            </a>
+        </section>
 
-        <div class="game-log">
-            <h3>📜 Chaos Log</h3>
-            <div id="log" class="log-content"></div>
-        </div>
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤️ and a lot of caffeine</p>
+            <p>Free to play, modify, and share!</p>
+        </footer>
     </div>
-
-    <script src="game.js"></script>
 </body>
 </html>
