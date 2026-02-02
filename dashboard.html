@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Game - Goal Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="logo">CLAUDE GAME</div>
+        <nav class="main-nav">
+            <a href="#" class="nav-item" data-tab="quest-log">QUEST LOG</a>
+            <a href="#" class="nav-item" data-tab="journal">JOURNAL</a>
+            <a href="#" class="nav-item" data-tab="activity">ACTIVITY</a>
+            <a href="#" class="nav-item" data-tab="guild">GUILD</a>
+            <a href="#" class="nav-item active" data-tab="player">PLAYER</a>
+            <a href="#" class="nav-item" data-tab="codex">CODEX</a>
+        </nav>
+        <div class="time-display">
+            <span class="day-week">DAY <span id="current-day">1</span> • WEEK <span id="current-week">1</span></span>
+            <span class="live-indicator">● LIVE</span>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <!-- Left Sidebar - Character Panel -->
+        <aside class="character-panel">
+            <div class="character-portrait">
+                <div class="portrait-frame">
+                    <div class="portrait-placeholder" id="character-portrait">
+                        <span class="portrait-initial">?</span>
+                    </div>
+                </div>
+                <div class="portrait-decoration"></div>
+            </div>
+
+            <h2 class="character-name" id="character-name">YOUR NAME</h2>
+
+            <section class="stats-section">
+                <h3 class="section-title">ABILITIES</h3>
+                <ul class="abilities-list" id="abilities-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </section>
+
+            <section class="stats-section">
+                <h3 class="section-title weaknesses">WEAKNESSES</h3>
+                <ul class="weaknesses-list" id="weaknesses-list">
+                    <!-- Populated by JS -->
+                </ul>
+            </section>
+        </aside>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Treasury Section -->
+            <section class="treasury-section">
+                <div class="treasury-header">
+                    <h3>TREASURY — <span id="treasury-type">RECURRING FLOOR</span></h3>
+                    <div class="treasury-amount">
+                        <span class="current-amount" id="current-treasury">$0</span>
+                        <span class="treasury-divider">/</span>
+                        <span class="goal-amount" id="treasury-goal">$10,000</span>
+                        <span class="treasury-percent" id="treasury-percent">0%</span>
+                    </div>
+                </div>
+                <div class="treasury-bar-container">
+                    <div class="treasury-bar" id="treasury-bar"></div>
+                    <div class="pipeline-marker" id="pipeline-marker">
+                        <span class="pipeline-label">PIPELINE: <span id="pipeline-value">$0</span> (<span id="pipeline-percent">0%</span>)</span>
+                    </div>
+                </div>
+                <button class="treasury-toggle" id="treasury-toggle">TREASURY RECORDS ▼</button>
+            </section>
+
+            <!-- Three Column Layout -->
+            <div class="content-columns">
+                <!-- Guild Contracts Column -->
+                <section class="guild-contracts">
+                    <div class="column-header">
+                        <h3>GUILD CONTRACTS</h3>
+                        <span class="contract-count"><span id="active-contracts">0</span> ACTIVE / <span id="pipeline-contracts">0</span> PIPELINE</span>
+                    </div>
+                    <div class="contracts-list" id="contracts-list">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Quest Log Column -->
+                <section class="quest-log">
+                    <div class="column-header">
+                        <h3>WEEK <span id="quest-week">1</span> — QUEST LOG</h3>
+                        <span class="quest-count" id="quest-count">0/0</span>
+                    </div>
+
+                    <div class="quest-hint" id="quest-hint">"Your journey awaits"</div>
+
+                    <!-- Main Quest -->
+                    <div class="main-quest-container" id="main-quest-container">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Side Quests -->
+                    <div class="side-quests-header">SIDE QUESTS</div>
+                    <div class="side-quests-container" id="side-quests-container">
+                        <!-- Populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Right Column - Campaign & Omens -->
+                <section class="right-column">
+                    <div class="campaign-progress">
+                        <div class="column-header">
+                            <h3>CAMPAIGN PROGRESS</h3>
+                            <span class="phase-label">PHASE <span id="current-phase">1</span></span>
+                        </div>
+                        <div class="phases-list" id="phases-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <div class="omens-warnings">
+                        <div class="column-header">
+                            <h3>OMENS & WARNINGS</h3>
+                            <span class="omen-count" id="omen-count">0</span>
+                        </div>
+                        <div class="omens-list" id="omens-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <span class="version">CLAUDE GAME V1.0 • OPUS 4.5</span>
+        <span class="current-phase-label">PHASE <span id="footer-phase">1</span> — <span id="footer-phase-name">INITIALIZATION</span></span>
+        <span class="sync-time">LAST SYNC: <span id="last-sync">--</span></span>
+    </footer>
+
+    <!-- Journal Modal -->
+    <div class="modal" id="journal-modal">
+        <div class="modal-content journal-content">
+            <div class="modal-header">
+                <h2>JOURNAL</h2>
+                <button class="modal-close" onclick="closeModal('journal-modal')">&times;</button>
+            </div>
+            <div class="journal-entries" id="journal-entries">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Codex Modal -->
+    <div class="modal" id="codex-modal">
+        <div class="modal-content codex-content">
+            <div class="modal-header">
+                <h2>CODEX</h2>
+                <button class="modal-close" onclick="closeModal('codex-modal')">&times;</button>
+            </div>
+            <div class="codex-sections" id="codex-sections">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Activity Modal -->
+    <div class="modal" id="activity-modal">
+        <div class="modal-content activity-content">
+            <div class="modal-header">
+                <h2>ACTIVITY LOG</h2>
+                <button class="modal-close" onclick="closeModal('activity-modal')">&times;</button>
+            </div>
+            <div class="activity-log" id="activity-log">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quest Complete Notification -->
+    <div class="quest-notification" id="quest-notification">
+        <div class="notification-content">
+            <span class="notification-icon">◆</span>
+            <span class="notification-text">Quest Updated</span>
+        </div>
+    </div>
+
+    <!-- Audio: Sounds are generated via Web Audio API in dashboard.js for Skyrim-like quest chimes -->
+
+    <script src="dashboard-data.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
